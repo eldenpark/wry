@@ -409,11 +409,6 @@ impl InnerWebView {
   }
 
   fn set_webview_settings(webview: &WebView, attributes: &WebViewAttributes) {
-    // Disable input preedit,fcitx input editor can anchor at edit cursor position
-    if let Some(input_context) = webview.input_method_context() {
-      input_context.set_enable_preedit(false);
-    }
-
     // use system scrollbars
     if let Some(context) = webview.context() {
       context.set_use_system_appearance_for_scrollbars(false);
