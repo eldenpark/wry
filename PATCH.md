@@ -33,7 +33,7 @@ Commit subject: `revert(webkitgtk): do not unconditionally disable IME preedit`
 ## The issue we keep hitting: version matching
 
 Our consumer (Dioxus) pins a specific upstream `wry` version, e.g.
-`wry = { version = "0.55.1", ... }`. For our `[patch]` / git override to resolve
+`wry = { version = "0.53.5", ... }`. For our `[patch]` / git override to resolve
 cleanly **without a version-mismatch error**, the fork's `Cargo.toml` `version`
 must equal the version the consumer expects.
 
@@ -46,8 +46,9 @@ build fails to resolve the patched dependency.
 | Consumer (Dioxus) | `wry = "X.Y.Z"` in its workspace `Cargo.toml` |
 | This fork | `version = "X.Y.Z"` in `Cargo.toml`, set by the upstream tag we branch from |
 
-Current state: `patch-hoci` is based on upstream tag `wry-v0.55.1` →
-`version = "0.55.1"`, which matches Dioxus's pin.
+Current state: `patch-hoci` is based on upstream tag `wry-v0.53.5` →
+`version = "0.53.5"`, matching **Dioxus 0.7.9**'s pin. (Note: Dioxus `main`
+has since moved to wry `0.55.1`; bump the fork when our app upgrades Dioxus.)
 
 ## Bumping to a new upstream version
 
